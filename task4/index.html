@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Income Expense Calculator</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Income Expense Calculator</h1>
+      <p style="color: var(--muted); margin: 0;">
+        Track incomes and expenses, edit entries, filter views, and save data locally.
+      </p>
+    </header>
+    <section class="grid grid-2">
+      <!-- Left: Totals + Filters + List -->
+      <div class="card">
+        <div class="totals">
+          <div class="stat">
+            <h4>Total income</h4>
+            <div id="totalIncome" class="value income">₹0</div>
+          </div>
+          <div class="stat">
+            <h4>Total expenses</h4>
+            <div id="totalExpenses" class="value expense">₹0</div>
+          </div>
+          <div class="stat">
+            <h4>Net balance</h4>
+            <div id="netBalance" class="value balance">₹0</div>
+          </div>
+        </div>
+
+        <div style="height: 12px;"></div>
+
+        <div class="filters">
+          <span class="label">Filter:</span>
+          <label class="radio">
+            <input type="radio" name="filter" value="all" checked />
+            <span>All</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="filter" value="income" />
+            <span>Income</span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="filter" value="expense" />
+            <span>Expense</span>
+          </label>
+        </div>
+
+        <div class="list" id="entryList"></div>
+        <div class="empty" id="emptyState" style="display: none;">No entries yet. Add one on the right.</div>
+      </div>
+
+      <!-- Right: Form -->
+      <div class="card">
+        <h3 style="margin-top:0;">Add or edit entry</h3>
+        <form id="entryForm">
+          <input type="hidden" id="entryId" />
+          <div class="row row-3">
+            <div class="field">
+              <label class="label" for="type">Type</label>
+              <select id="type" required>
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="label" for="amount">Amount</label>
+              <input id="amount" type="number" step="0.01" min="0" placeholder="e.g., 1500" required />
+            </div>
+            <div class="field">
+              <label class="label" for="date">Date</label>
+              <input id="date" type="date" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label class="label" for="description">Description</label>
+              <input id="description" type="text" maxlength="120" placeholder="e.g., Salary, Groceries" required />
+            </div>
+          </div>
+
+          <div class="buttons">
+            <button type="submit" class="btn btn-primary">Save entry</button>
+            <button type="button" id="resetBtn" class="btn btn-secondary">Reset fields</button>
+            <button type="button" id="clearAllBtn" class="btn btn-danger">Clear all data</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      Built with HTML, CSS, and JavaScript. Data persists via localStorage.
+    </footer>
+  </div>
+</body>
+</html>
